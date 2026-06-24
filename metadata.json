@@ -1,0 +1,6 @@
+{
+  "name": "만 4세 한글 학습 놀이",
+  "description": "놀이 중심의 상호작용과 쉬운 단어 학습을 제공하는 한글 교육 애플리케이션",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

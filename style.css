@@ -1,0 +1,215 @@
+@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&display=swap');
+
+:root {
+  --color-primary: #FF7E67;
+  --color-secondary: #FFD166;
+  --color-success: #4E9F3D;
+  --color-info: #4EA8DE;
+}
+
+body {
+  font-family: 'Gaegu', 'Jua', system-ui, -apple-system, sans-serif;
+  background-color: #F7F9FC;
+  overflow-x: hidden;
+}
+
+.font-jua {
+  font-family: 'Jua', sans-serif;
+}
+
+.font-gaegu {
+  font-family: 'Gaegu', sans-serif;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Robot Animations                                                           */
+/* -------------------------------------------------------------------------- */
+
+/* Hovering (floating) effect for the robot */
+@keyframes hoverFloat {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.robot-container {
+  animation: hoverFloat 4s ease-in-out infinite;
+}
+
+/* Antenna light blinking */
+@keyframes antennaBlink {
+  0%, 100% {
+    background-color: #FF2E93;
+    box-shadow: 0 0 4px #FF2E93, 0 0 12px #FF2E93;
+  }
+  50% {
+    background-color: #FF8FD3;
+    box-shadow: 0 0 12px #FF8FD3, 0 0 24px #FF8FD3;
+  }
+}
+
+.antenna-bulb {
+  animation: antennaBlink 1.5s infinite;
+}
+
+/* Eye blink animation */
+@keyframes eyeBlink {
+  0%, 45%, 55%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+
+.eye-blink {
+  animation: eyeBlink 4s ease-in-out infinite;
+}
+
+/* Talking mouth waveform animation */
+@keyframes mouthTalk {
+  0%, 100% {
+    height: 6px;
+    border-radius: 50%;
+  }
+  50% {
+    height: 18px;
+    border-radius: 10%;
+  }
+}
+
+.mouth-talking {
+  animation: mouthTalk 0.25s infinite ease-in-out;
+}
+
+/* Dancing effect when robot celebrates */
+@keyframes robotDance {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-15px) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(0) rotate(5deg);
+  }
+  75% {
+    transform: translateY(-15px) rotate(-3deg);
+  }
+}
+
+.robot-dance {
+  animation: robotDance 0.8s ease-in-out infinite !important;
+}
+
+/* Star glowing */
+@keyframes starGlow {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+.star-glow {
+  animation: starGlow 1.5s ease-in-out infinite;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 3D Card Flip (for Letter Matching Game)                                    */
+/* -------------------------------------------------------------------------- */
+
+.flip-card {
+  background-color: transparent;
+  perspective: 1000px;
+  cursor: pointer;
+  height: 120px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden; /* Safari */
+  backface-visibility: hidden;
+  border-radius: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.flip-card-front {
+  background: linear-gradient(135deg, #FFEBE7 0%, #FFF5E5 100%);
+  border: 4px solid #FFD166;
+  color: #FF7E67;
+}
+
+.flip-card-back {
+  background-color: #FFFFFF;
+  border: 4px solid #4EA8DE;
+  transform: rotateY(180deg);
+}
+
+/* Confetti background adjustments */
+#confetti-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Fun Kids-Friendly Buttons & Borders                                        */
+/* -------------------------------------------------------------------------- */
+
+.bouncy-btn {
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s ease;
+}
+
+.bouncy-btn:hover {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.bouncy-btn:active {
+  transform: translateY(2px) scale(0.97);
+}
+
+.rainbow-border {
+  border: 6px solid;
+  border-image: linear-gradient(to right, #FF7E67, #FFD166, #4E9F3D, #4EA8DE) 1;
+}
+
+.cartoon-shadow {
+  box-shadow: 0 8px 0px 0px rgba(0,0,0,0.1);
+}
+
+.cartoon-shadow-sm {
+  box-shadow: 0 4px 0px 0px rgba(0,0,0,0.1);
+}
+
+.bubble-bg {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.15) 8%, transparent 8%),
+                    radial-gradient(circle, rgba(255,255,255,0.15) 8%, transparent 8%);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
